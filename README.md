@@ -1,1 +1,70 @@
-# arnur-group
+# Arnur Group CMS
+
+Platform multi-company Arnur Group berbasis Laravel 12 dan Filament 5. Satu aplikasi melayani website Group dan empat unit usaha berdasarkan hostname, dengan satu panel CMS yang membatasi data berdasarkan perusahaan.
+
+## Domain
+
+| Host production | Site |
+| --- | --- |
+| `arnur.id` | Arnur Group |
+| `tech.arnur.id` | Arnur Tech |
+| `3dprint.arnur.id` | Arnur 3D Print |
+| `sugar.arnur.id` | Arnur Sugar |
+| `store.arnur.id` | Arnur Store |
+| `admin.arnur.id` | Panel CMS (target deployment) |
+
+Untuk lokal, resolver juga mengenali `arnur-group.test` dan subdomain dengan pola yang sama.
+
+## Stack
+
+- PHP 8.4
+- Laravel 12
+- Filament 5
+- MySQL 8
+- Blade dan CSS/JavaScript website Arnur yang sudah ada
+
+## Setup lokal dengan Laragon
+
+Pastikan document root virtual host mengarah ke folder `public`, bukan root repository.
+
+```powershell
+$php = 'D:\laragon\bin\php\php-8.4.20-Win32-vs17-x64\php.exe'
+& $php artisan migrate --seed
+& $php artisan arnur:create-admin admin@example.com
+```
+
+Kemudian buka `http://arnur-group.test/admin`. Setelah login, pengguna memilih perusahaan yang akan dikelola.
+
+## Modul CMS tahap pertama
+
+- Companies dan identitas/tema site
+- Pages
+- Categories
+- Posts/blog
+- Projects/portfolio
+- Products/catalog
+- Inquiries/leads
+- User-to-company roles
+
+Role pada pivot `company_user`: `super_admin`, `company_admin`, `editor`, `sales`, `author`, dan `viewer`. Filament membatasi resource tenant berdasarkan relasi `company_id`; akses ke model `Company` hanya tersedia bagi super admin.
+
+## Pengujian
+
+Test memakai database MySQL terpisah bernama `arnur_group_test`.
+
+```powershell
+$php = 'D:\laragon\bin\php\php-8.4.20-Win32-vs17-x64\php.exe'
+& $php artisan test
+```
+
+## Deployment
+
+1. Arahkan DNS `arnur.id` dan wildcard `*.arnur.id` ke server yang sama.
+2. Gunakan SSL untuk apex domain dan wildcard subdomain.
+3. Arahkan Nginx/Apache document root ke `public/`.
+4. Salin `.env.example` menjadi `.env` dan isi kredensial production.
+5. Jalankan `composer install --no-dev --optimize-autoloader`.
+6. Jalankan `php artisan migrate --force` dan `php artisan storage:link`.
+7. Jalankan `php artisan optimize` setelah konfigurasi final.
+
+Jangan commit `.env`, password, atau kredensial production.
