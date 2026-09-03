@@ -57,6 +57,9 @@ h3 { font-size: 1.28rem; }
 .menu-toggle span { display:block; height:2px; background:var(--ink); margin:6px 0; transition:.2s; }
 
 .home .site-header:not(.scrolled) { color:white; }
+.home .site-header:not(.scrolled) .brand-logo,
+.subpage .site-header:not(.scrolled) .brand-logo,
+footer .brand-logo { filter:brightness(0) invert(1); }
 .home .site-header:not(.scrolled) .nav-links a:not(.btn)::after { background:var(--lime); }
 .home .site-header:not(.scrolled) .menu-toggle span { background:white; }
 .home .site-header:not(.scrolled) .btn-dark { background:var(--lime); color:var(--green); }
@@ -196,6 +199,7 @@ footer { background:#0b1d15; color:white; padding:70px 0 25px; }
   .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform:translateY(8px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0; }
   .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform:translateY(-8px) rotate(-45deg); }
+  body.nav-open .brand-logo { filter:none!important; }
   body.nav-open .brand-unit { color:var(--ink); }
   body.nav-open .brand small { color:var(--muted)!important; }
   .nav-links .btn { background:var(--green); color:white; }
