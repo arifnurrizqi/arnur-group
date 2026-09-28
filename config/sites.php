@@ -21,10 +21,18 @@ return [
     ],
 
     'views' => [
-        'group' => 'sites.group',
-        'tech' => 'sites.tech',
-        '3dprint' => 'sites.3dprint',
-        'sugar' => 'sites.sugar',
-        'store' => 'sites.store',
+        'group' => 'site.home',
+        'tech' => 'site.home',
+        '3dprint' => 'site.home',
+        'sugar' => 'site.home',
+        'store' => 'site.home',
+    ],
+
+    'urls' => [
+        'group' => env('SITE_GROUP_URL', 'https://arnur.id'),
+        'tech' => env('SITE_TECH_URL', 'https://tech.arnur.id'),
+        '3dprint' => env('SITE_3DPRINT_URL', 'https://3dprint.arnur.id'),
+        'sugar' => env('SITE_SUGAR_URL', 'https://sugar.arnur.id'),
+        'store' => env('SITE_STORE_URL', 'https://store.arnur.id'),
     ],
 ];

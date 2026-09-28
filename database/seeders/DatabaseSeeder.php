@@ -31,6 +31,8 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        $this->call(DemoContentSeeder::class);
+
         if (($email = env('ADMIN_EMAIL')) && ($password = env('ADMIN_PASSWORD'))) {
             $user = User::query()->updateOrCreate(
                 ['email' => $email],

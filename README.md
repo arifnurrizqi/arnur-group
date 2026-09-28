@@ -35,7 +35,9 @@ $php = 'D:\laragon\bin\php\php-8.4.20-Win32-vs17-x64\php.exe'
 
 Kemudian buka `http://arnur-group.test/admin`. Setelah login, pengguna memilih perusahaan yang akan dikelola.
 
-## Modul CMS tahap pertama
+## Website dinamis dan modul CMS
+
+Halaman publik tidak lagi memakai file HTML statis. Hostname menentukan perusahaan aktif, lalu konten diambil dari database. Setiap website memiliki beranda, halaman umum, artikel, project, katalog produk, formulir inquiry, sitemap, dan robots.txt sendiri.
 
 - Companies dan identitas/tema site
 - Pages
@@ -45,6 +47,21 @@ Kemudian buka `http://arnur-group.test/admin`. Setelah login, pengguna memilih p
 - Products/catalog
 - Inquiries/leads
 - User-to-company roles
+
+Seeder demo mengisi setiap perusahaan dengan:
+
+- 2 halaman (`home` dan `about`)
+- 3 kategori untuk artikel, project, dan produk
+- 1 artikel, 1 project, dan 1 produk yang sudah terbit
+- 1 inquiry contoh untuk latihan pengelolaan lead
+
+Untuk mengulang database beserta seluruh data contoh:
+
+```powershell
+& $php artisan migrate:fresh --seed
+```
+
+Perintah tersebut menghapus data database lokal yang sudah ada. Gunakan `migrate --seed` bila tidak ingin mereset data.
 
 Role pada pivot `company_user`: `super_admin`, `company_admin`, `editor`, `sales`, `author`, dan `viewer`. Filament membatasi resource tenant berdasarkan relasi `company_id`; akses ke model `Company` hanya tersedia bagi super admin.
 

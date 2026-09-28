@@ -12,8 +12,9 @@ class ResolveCompany
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $host = strtolower($request->getHost());
-        $fallbackSlug = config("sites.hosts.{$host}", config('sites.default'));
+        $hostHeader = $request->headers->get('host', $request->getHost());
+        $host = strtolower(parse_url("http://{$hostHeader}", PHP_URL_HOST) ?: $request->getHost());
+        $fallbackSlug = config('sites.hosts', [])[$host] ?? config('sites.default');
         $company = null;
 
         if (Schema::hasTable('companies')) {

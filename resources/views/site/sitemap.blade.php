@@ -1,0 +1,11 @@
+{!! '<?xml version="1.0" encoding="UTF-8"?>' !!}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>{{ url('/') }}</loc><priority>1.0</priority></url>
+    <url><loc>{{ url('/blog') }}</loc><priority>0.8</priority></url>
+    <url><loc>{{ url('/projects') }}</loc><priority>0.8</priority></url>
+    <url><loc>{{ url('/products') }}</loc><priority>0.8</priority></url>
+    @foreach($pages as $page)<url><loc>{{ url('/pages/'.$page->slug) }}</loc><lastmod>{{ $page->updated_at->toAtomString() }}</lastmod></url>@endforeach
+    @foreach($posts as $post)<url><loc>{{ url('/blog/'.$post->slug) }}</loc><lastmod>{{ $post->updated_at->toAtomString() }}</lastmod></url>@endforeach
+    @foreach($projects as $project)<url><loc>{{ url('/projects/'.$project->slug) }}</loc><lastmod>{{ $project->updated_at->toAtomString() }}</lastmod></url>@endforeach
+    @foreach($products as $product)<url><loc>{{ url('/products/'.$product->slug) }}</loc><lastmod>{{ $product->updated_at->toAtomString() }}</lastmod></url>@endforeach
+</urlset>
