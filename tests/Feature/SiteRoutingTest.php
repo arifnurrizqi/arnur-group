@@ -32,6 +32,8 @@ class SiteRoutingTest extends TestCase
         $sites = [
             'tech.arnur-group.test' => 'Technology made useful.',
             '3dprint.arnur-group.test' => 'From digital to physical.',
+            '3d.arnur-group.test' => 'From digital to physical.',
+            '3d.arnur.id' => 'From digital to physical.',
             'sugar.arnur-group.test' => 'Sweetness, naturally.',
             'store.arnur-group.test' => 'Useful tech, within reach.',
         ];
@@ -39,6 +41,15 @@ class SiteRoutingTest extends TestCase
         foreach ($sites as $host => $headline) {
             $this->getForHost($host, '/')->assertOk()->assertSee($headline);
         }
+    }
+
+    public function test_loopback_tunnel_preserves_public_https_urls(): void
+    {
+        $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])
+            ->withHeader('X-Forwarded-Proto', 'https')
+            ->getForHost('tech.arnur.id', '/')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="https://tech.arnur.id">', false);
     }
 
     public function test_user_cannot_access_company_outside_membership(): void

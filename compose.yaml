@@ -1,0 +1,92 @@
+name: arnur-group
+
+x-app: &app
+  image: arnur-group-app:local
+  env_file: .env
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    DB_HOST: db
+    DB_PORT: "3306"
+    LOG_CHANNEL: stderr
+    SESSION_SECURE_COOKIE: "true"
+  volumes:
+    - storage:/var/www/html/storage
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+  logging: &logging
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  app:
+    <<: *app
+    build:
+      context: .
+      target: app
+
+  web:
+    image: arnur-group-web:local
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - storage:/var/www/html/storage:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/up"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    logging: *logging
+
+  worker:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--timeout=90"]
+    stop_grace_period: 100s
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:?Run deploy/docker/prepare-env.py first}
+      MYSQL_USER: ${DB_USERNAME:?Missing DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Missing DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Missing MYSQL_ROOT_PASSWORD}
+    volumes:
+      - database:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1" >/dev/null 2>&1']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    logging: *logging
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    user: "1000:1000"
+    network_mode: host
+    command: ["--no-autoupdate", "tunnel", "--config", "/etc/cloudflared/config.yml", "run"]
+    volumes:
+      - ./.deploy-private/cloudflared:/etc/cloudflared:ro
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+
+volumes:
+  database:
+  storage:

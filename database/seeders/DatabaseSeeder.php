@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $companies = [
             ['name' => 'Arnur Group', 'slug' => 'group', 'domain' => 'arnur.id', 'type' => 'group', 'tagline' => 'Ideas Made Valuable', 'accent_color' => '#c8e879', 'instagram' => null],
             ['name' => 'Arnur Tech', 'slug' => 'tech', 'domain' => 'tech.arnur.id', 'tagline' => 'Technology Made Useful', 'accent_color' => '#8dd9ff', 'instagram' => 'https://instagram.com/arnur.tech'],
-            ['name' => 'Arnur 3D Print', 'slug' => '3dprint', 'domain' => '3dprint.arnur.id', 'tagline' => 'Design, Print, Iterate', 'accent_color' => '#ff9e75', 'instagram' => 'https://instagram.com/arnur.3dprint'],
+            ['name' => 'Arnur 3D Print', 'slug' => '3dprint', 'domain' => '3d.arnur.id', 'tagline' => 'Design, Print, Iterate', 'accent_color' => '#ff9e75', 'instagram' => 'https://instagram.com/arnur.3dprint'],
             ['name' => 'Arnur Sugar', 'slug' => 'sugar', 'domain' => 'sugar.arnur.id', 'tagline' => 'Sweetness, Naturally', 'accent_color' => '#efb859', 'instagram' => 'https://instagram.com/arnur.sugar'],
             ['name' => 'Arnur Store', 'slug' => 'store', 'domain' => 'store.arnur.id', 'tagline' => 'Useful Tech, Within Reach', 'accent_color' => '#b6a3ff', 'instagram' => 'https://instagram.com/arnurstore.id'],
         ];

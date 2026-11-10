@@ -1,0 +1,30 @@
+# Cloudflare Tunnel origin: public TLS terminates at Cloudflare.
+# Configure every public hostname to use http://127.0.0.1:8080.
+# Adjust root and PHP-FPM socket to match the actual server.
+server {
+    listen 127.0.0.1:8080;
+    server_name test.arnur.id arnur.id www.arnur.id tech.arnur.id 3d.arnur.id 3dprint.arnur.id sugar.arnur.id store.arnur.id admin.arnur.id;
+    root /var/www/arnur-group/public;
+    index index.php;
+    charset utf-8;
+    client_max_body_size 20m;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt { try_files /nonexistent /index.php?$query_string; }
+    location = /sitemap.xml { try_files /nonexistent /index.php?$query_string; }
+
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT $realpath_root;
+        fastcgi_hide_header X-Powered-By;
+    }
+
+    location ~ \.php$ { return 404; }
+    location ~ /\.(?!well-known).* { deny all; }
+}
