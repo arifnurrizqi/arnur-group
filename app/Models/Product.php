@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = ['company_id', 'category_id', 'name', 'slug', 'sku', 'summary', 'description', 'specifications', 'price', 'stock', 'images', 'is_featured', 'status', 'published_at'];
+    protected $fillable = ['company_id', 'category_id', 'name', 'slug', 'landing_path', 'sku', 'summary', 'description', 'specifications', 'price', 'stock', 'images', 'is_featured', 'status', 'published_at'];
 
     protected function casts(): array
     {

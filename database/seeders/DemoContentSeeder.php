@@ -89,6 +89,18 @@ class DemoContentSeeder extends Seeder
                 ['category_id' => $productCategory->id, 'name' => $data['product'][0], 'sku' => $data['product'][1], 'summary' => $data['product'][2], 'description' => '<p>'.$data['product'][2].'</p>', 'specifications' => ['Status' => 'Tersedia', 'Pemenuhan' => 'Hubungi tim Arnur'], 'price' => $data['product'][3], 'stock' => null, 'images' => [$data['image']], 'is_featured' => true, 'status' => 'published', 'published_at' => now()->subDays(10)],
             );
 
+            if ($companySlug === 'tech') {
+                Project::query()->updateOrCreate(
+                    ['company_id' => $company->id, 'slug' => 'erp-contractor'],
+                    ['category_id' => $projectCategory->id, 'title' => 'ERP Contractor', 'landing_path' => '/erp', 'client' => 'Produk Arnur Tech', 'summary' => 'Sistem ERP untuk menyatukan operasional proyek, tim lapangan, progres, dan pelaporan kontraktor.', 'description' => '<p>ERP Contractor dikembangkan dari kebutuhan operasional nyata dan kini tersedia sebagai produk Arnur Tech.</p>', 'technologies' => ['ERP', 'Project Management', 'Web Application'], 'images' => ['/prototype/arnur-tech-erp/assets/erp-contractor-share.jpg'], 'completion_date' => now()->subMonth()->toDateString(), 'is_featured' => true, 'status' => 'published', 'published_at' => now()->subDays(5)],
+                );
+
+                Product::query()->updateOrCreate(
+                    ['company_id' => $company->id, 'slug' => 'erp-contractor'],
+                    ['category_id' => $productCategory->id, 'name' => 'ERP Contractor', 'landing_path' => '/erp', 'sku' => 'ARN-TECH-ERP', 'summary' => 'Platform operasional terpadu untuk perusahaan kontraktor dan tim berbasis proyek.', 'description' => '<p>Kelola pekerjaan, progres lapangan, dokumentasi, dan laporan dalam satu sistem.</p>', 'specifications' => ['Tipe' => 'Web Application', 'Demo' => 'Tersedia'], 'price' => null, 'stock' => null, 'images' => ['/prototype/arnur-tech-erp/assets/erp-contractor-share.jpg'], 'is_featured' => true, 'status' => 'published', 'published_at' => now()->subDays(5)],
+                );
+            }
+
             Inquiry::query()->updateOrCreate(
                 ['company_id' => $company->id, 'email' => 'demo+'.str_replace('3dprint', 'print', $companySlug).'@example.com'],
                 ['source' => 'seed-demo', 'name' => 'Calon Mitra '.$company->name, 'phone' => '6281234567890', 'message' => 'Saya tertarik mengetahui layanan dan peluang kerja sama dengan '.$company->name.'.', 'status' => 'new', 'notes' => 'Contoh inquiry untuk memahami alur pengelolaan lead.'],

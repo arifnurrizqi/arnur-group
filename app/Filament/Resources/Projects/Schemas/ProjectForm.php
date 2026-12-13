@@ -29,6 +29,10 @@ class ProjectForm
                     ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state ?? ''))),
                 TextInput::make('slug')
                     ->required(),
+                TextInput::make('landing_path')
+                    ->label('Landing page')
+                    ->placeholder('/erp')
+                    ->helperText('Opsional. Tautan menuju landing page produk terkait.'),
                 TextInput::make('client'),
                 Textarea::make('summary')
                     ->columnSpanFull(),

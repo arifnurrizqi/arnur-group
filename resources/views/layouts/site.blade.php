@@ -16,10 +16,15 @@
     <script type="application/ld+json">{!! json_encode(['@'.'context' => 'https://schema.org', '@'.'type' => $company->type === 'group' ? 'Organization' : 'Brand', 'name' => $company->name, 'url' => url('/'), 'email' => $company->email], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 </head>
 <body class="dynamic-site site-{{ $company->slug }}">
+@php
+    $logoPath = $company->slug === 'tech'
+        ? '/prototype/arnur-tech-erp/assets/arnur-tech.png'
+        : '/assets/images/arnur-group-mark-concept-c.png';
+@endphp
 <header class="site-header">
     <div class="container nav">
         <a class="brand" href="/" aria-label="Beranda {{ $company->name }}">
-            <img class="brand-logo" src="/assets/images/arnur-group-mark-concept-c.png" alt="">
+            <img class="brand-logo" src="{{ $logoPath }}" alt="Logo {{ $company->name }}">
             <span class="brand-unit">{{ $company->name }}<small>{{ $company->type === 'group' ? 'Indonesia' : 'An Arnur Group Company' }}</small></span>
         </a>
         <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -40,7 +45,7 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="brand" href="/"><img class="brand-logo" src="/assets/images/arnur-group-mark-concept-c.png" alt=""><span class="brand-unit">{{ $company->name }}<small>Arnur Group Indonesia</small></span></a>
+                <a class="brand" href="/"><img class="brand-logo" src="{{ $logoPath }}" alt="Logo {{ $company->name }}"><span class="brand-unit">{{ $company->name }}<small>Arnur Group Indonesia</small></span></a>
                 <p>{{ $company->tagline }}</p>
             </div>
             <div class="footer-col"><h3>Jelajahi</h3><a href="/blog">Artikel</a><a href="/projects">Project</a><a href="/products">Produk</a></div>

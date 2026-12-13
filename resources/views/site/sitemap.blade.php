@@ -4,6 +4,7 @@
     <url><loc>{{ url('/blog') }}</loc><priority>0.8</priority></url>
     <url><loc>{{ url('/projects') }}</loc><priority>0.8</priority></url>
     <url><loc>{{ url('/products') }}</loc><priority>0.8</priority></url>
+    @foreach($landings as $landing)<url><loc>{{ url('/'.$landing) }}</loc><priority>0.9</priority></url>@endforeach
     @foreach($pages as $page)<url><loc>{{ url('/pages/'.$page->slug) }}</loc><lastmod>{{ $page->updated_at->toAtomString() }}</lastmod></url>@endforeach
     @foreach($posts as $post)<url><loc>{{ url('/blog/'.$post->slug) }}</loc><lastmod>{{ $post->updated_at->toAtomString() }}</lastmod></url>@endforeach
     @foreach($projects as $project)<url><loc>{{ url('/projects/'.$project->slug) }}</loc><lastmod>{{ $project->updated_at->toAtomString() }}</lastmod></url>@endforeach

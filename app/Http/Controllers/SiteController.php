@@ -117,9 +117,12 @@ class SiteController extends Controller
         $posts = $this->published(Post::query(), $company)->get();
         $projects = $this->published(Project::query(), $company)->get();
         $products = $this->published(Product::query(), $company)->get();
+        $landings = collect(config('product-landings'))
+            ->filter(fn (array $landing) => $landing['company'] === $company->slug)
+            ->keys();
 
         return response()
-            ->view('site.sitemap', compact('pages', 'posts', 'projects', 'products'))
+            ->view('site.sitemap', compact('pages', 'posts', 'projects', 'products', 'landings'))
             ->header('Content-Type', 'application/xml');
     }
 

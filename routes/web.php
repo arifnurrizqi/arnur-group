@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\ProductLandingController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('resolve.company')->group(function () {
@@ -17,4 +18,7 @@ Route::middleware('resolve.company')->group(function () {
     Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
     Route::get('/robots.txt', [SiteController::class, 'robots'])->name('robots');
     Route::get('/pages/{slug}', [SiteController::class, 'page'])->name('pages.show');
+    Route::get('/{landing}', [ProductLandingController::class, 'show'])
+        ->whereIn('landing', array_keys(config('product-landings')))
+        ->name('product-landings.show');
 });

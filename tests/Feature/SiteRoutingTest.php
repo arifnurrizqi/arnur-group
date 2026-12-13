@@ -39,6 +39,13 @@ class SiteRoutingTest extends TestCase
         foreach ($sites as $host => $headline) {
             $this->getForHost($host, '/')->assertOk()->assertSee($headline);
         }
+
+        $this->getForHost('tech.arnur-group.test', '/')
+            ->assertSee('/prototype/arnur-tech-erp/assets/arnur-tech.png', false);
+
+        $this->getForHost('store.arnur-group.test', '/')
+            ->assertSee('/assets/images/arnur-group-mark-concept-c.png', false)
+            ->assertDontSee('/prototype/arnur-tech-erp/assets/arnur-tech.png', false);
     }
 
     public function test_user_cannot_access_company_outside_membership(): void
@@ -65,6 +72,22 @@ class SiteRoutingTest extends TestCase
         $this->getForHost('store.arnur-group.test', '/products/iot-maker-starter-kit')
             ->assertOk()
             ->assertSee('585.000');
+    }
+
+    public function test_erp_product_landing_is_available_only_on_arnur_tech(): void
+    {
+        $this->getForHost('tech.arnur-group.test', '/erp')
+            ->assertOk()
+            ->assertSee('ERP Contractor')
+            ->assertSee('/prototype/arnur-tech-erp/assets/site.css', false);
+
+        $this->getForHost('tech.arnur-group.test', '/projects')
+            ->assertOk()
+            ->assertSee('ERP Contractor')
+            ->assertSee('href="/erp"', false);
+
+        $this->getForHost('group.arnur-group.test', '/erp')->assertNotFound();
+        $this->getForHost('store.arnur-group.test', '/erp')->assertNotFound();
     }
 
     public function test_public_inquiry_is_assigned_to_current_company(): void

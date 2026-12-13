@@ -14,6 +14,7 @@ Platform multi-company Arnur Group berbasis Laravel 12 dan Filament 5. Satu apli
 | `admin.arnur.id` | Panel CMS (target deployment) |
 
 Untuk lokal, resolver juga mengenali `arnur-group.test` dan subdomain dengan pola yang sama.
+Jika Windows belum memiliki entri subdomain pada file `hosts`, gunakan alamat bawaan localhost seperti `http://tech.localhost:8080/erp`.
 
 ## Stack
 
@@ -38,6 +39,12 @@ Kemudian buka `http://arnur-group.test/admin`. Setelah login, pengguna memilih p
 ## Website dinamis dan modul CMS
 
 Halaman publik tidak lagi memakai file HTML statis. Hostname menentukan perusahaan aktif, lalu konten diambil dari database. Setiap website memiliki beranda, halaman umum, artikel, project, katalog produk, formulir inquiry, sitemap, dan robots.txt sendiri.
+
+### Landing page produk
+
+Produk tertentu dapat memiliki landing page mandiri. Contoh pertama adalah ERP Contractor di `https://tech.arnur.id/erp`. Project dan Product memiliki field `landing_path`; ketika diisi `/erp`, kartu konten akan langsung menuju landing page tersebut.
+
+Landing page yang tersedia didaftarkan di `config/product-landings.php`. Untuk produk berikutnya, tambahkan slug, perusahaan pemilik, dan lokasi file landing page ke konfigurasi tersebut, lalu isi `landing_path` pada Project atau Product melalui CMS.
 
 - Companies dan identitas/tema site
 - Pages
