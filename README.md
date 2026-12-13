@@ -8,7 +8,7 @@ Platform multi-company Arnur Group berbasis Laravel 12 dan Filament 5. Satu apli
 | --- | --- |
 | `arnur.id` | Arnur Group |
 | `tech.arnur.id` | Arnur Tech |
-| `3dprint.arnur.id` | Arnur 3D Print |
+| `3d.arnur.id` | Arnur 3D Print |
 | `sugar.arnur.id` | Arnur Sugar |
 | `store.arnur.id` | Arnur Store |
 | `admin.arnur.id` | Panel CMS (target deployment) |
@@ -81,7 +81,13 @@ $php = 'D:\laragon\bin\php\php-8.4.20-Win32-vs17-x64\php.exe'
 & $php artisan test
 ```
 
-## Deployment
+## Deployment dengan Docker dan Cloudflare Tunnel
+
+Panduan utama untuk server ini: [deploy/README.md](deploy/README.md).
+Stack Docker menjalankan PHP 8.4, Nginx, MySQL 8.4, dan queue worker,
+dengan origin tunnel di `127.0.0.1:8080`.
+
+## Alternatif deployment langsung tanpa Docker
 
 1. Arahkan DNS `arnur.id` dan wildcard `*.arnur.id` ke server yang sama.
 2. Gunakan SSL untuk apex domain dan wildcard subdomain.

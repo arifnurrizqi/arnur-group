@@ -1,0 +1,23 @@
+# Managed locally. Update the deployed file, then restart the tunnel container.
+tunnel: __TUNNEL_ID__
+credentials-file: /etc/cloudflared/credentials.json
+metrics: 127.0.0.1:20242
+
+ingress:
+  - hostname: arnur.id
+    service: http://127.0.0.1:8080
+  - hostname: www.arnur.id
+    service: http://127.0.0.1:8080
+  - hostname: tech.arnur.id
+    service: http://127.0.0.1:8080
+  - hostname: 3d.arnur.id
+    service: http://127.0.0.1:8080
+  - hostname: 3dprint.arnur.id
+    service: http://127.0.0.1:8080
+  - hostname: sugar.arnur.id
+    service: http://127.0.0.1:8080
+  - hostname: store.arnur.id
+    service: http://127.0.0.1:8080
+  - hostname: admin.arnur.id
+    service: http://127.0.0.1:8080
+  - service: http_status:404
